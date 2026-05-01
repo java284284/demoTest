@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="關於陳小明 - 資深前端工程師的個人簡介與專業背景">
+    <title>關於我 | 陳小明 - 資深前端工程師</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-text">陳小明</span>
+                <span class="logo-dot"></span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link">首頁</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link active">關於</a></li>
+                <li class="nav-item"><a href="skills.html" class="nav-link">專業能力</a></li>
+                <li class="nav-item"><a href="projects.html" class="nav-link">精選作品</a></li>
+                <li class="nav-item"><a href="experience.html" class="nav-link">經歷</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">聯絡</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="導航選單">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 頁面標題 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>關於我</h1>
+            <p>用技術創造價值，為客戶解決問題</p>
+        </div>
+    </section>
+
+    <!-- 關於我內容 -->
+    <section class="about-page">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-photo">
+                    <div class="photo-frame">
+                        <div class="photo-placeholder">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-info">
+                    <h2>陳小明</h2>
+                    <p class="about-title">資深前端工程師</p>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>chen@example.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+886 912 345 678</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>台北市，台灣</span>
+                        </div>
+                    </div>
+                    <div class="about-bio">
+                        <h3>個人簡介</h3>
+                        <p>
+                            我是一名熱情的前端工程師，畢業於國立台灣大學資訊工程研究所。
+                            在过去 5 年的職業生涯中，我專注於前端技術與使用者體驗設計，
+                            致力於創造美觀、高效、易用的數位產品。
+                        </p>
+                        <p>
+                            我相信好的技術應該服務於人，因此我不斷學習最新的技術趨勢，
+                            並將其實際應用於解決客戶的商業問題。從電商平台到企業管理系統，
+                            從行動應用到數據可視化，我都有豐富的實戰經驗。
+                        </p>
+                    </div>
+                    <div class="about-cta">
+                        <a href="contact.html" class="btn btn-primary">
+                            <span>預約諮詢</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline">
+                            <span>下載履歷</span>
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 學歷與認證 -->
+            <div class="about-sections">
+                <div class="about-section">
+                    <h3><i class="fas fa-graduation-cap"></i> 學歷背景</h3>
+                    <div class="info-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>學位</th>
+                                    <th>學校</th>
+                                    <th>系所</th>
+                                    <th>年份</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>碩士</td>
+                                    <td>國立台灣大學</td>
+                                    <td>資訊工程學系</td>
+                                    <td>2017 - 2019</td>
+                                </tr>
+                                <tr>
+                                    <td>學士</td>
+                                    <td>國立台灣科技大學</td>
+                                    <td>資訊管理學系</td>
+                                    <td>2013 - 2017</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-certificate"></i> 專業認證</h3>
+                    <div class="cert-list">
+                        <div class="cert-item">
+                            <div class="cert-icon"><i class="fab fa-aws"></i></div>
+                            <div class="cert-info">
+                                <h4>AWS Certified Developer - Associate</h4>
+                                <p>Amazon Web Services</p>
+                            </div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-icon"><i class="fab fa-google"></i></div>
+                            <div class="cert-info">
+                                <h4>Google UX Design Professional Certificate</h4>
+                                <p>Google</p>
+                            </div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-icon"><i class="fab fa-meta"></i></div>
+                            <div class="cert-info">
+                                <h4>Meta Front-End Developer Professional Certificate</h4>
+                                <p>Meta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">陳小明</span>
+                    <p>資深前端工程師</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">首頁</a>
+                    <a href="about.html">關於</a>
+                    <a href="skills.html">專業能力</a>
+                    <a href="projects.html">精選作品</a>
+                    <a href="experience.html">經歷</a>
+                    <a href="contact.html">聯絡</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 陳小明. 保留所有權利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

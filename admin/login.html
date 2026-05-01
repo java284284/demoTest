@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>後台登入 | 作品集管理系統</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 48px 44px;
+            width: 100%;
+            max-width: 440px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo .icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 20px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 32px; color: white; margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+        }
+
+        .login-logo h1 { font-size: 22px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+        .login-logo p { font-size: 14px; color: #64748b; }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-label {
+            display: block; margin-bottom: 8px;
+            font-weight: 500; color: #334155; font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: #94a3b8; font-size: 16px;
+        }
+
+        .form-input {
+            width: 100%; padding: 12px 14px 12px 42px;
+            border: 2px solid #e2e8f0; border-radius: 10px;
+            font-size: 15px; font-family: inherit;
+            transition: all 0.2s; color: #1e293b;
+        }
+
+        .form-input:focus {
+            outline: none; border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+        }
+
+        .toggle-password {
+            position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer;
+            color: #94a3b8; font-size: 16px; padding: 4px;
+        }
+
+        .toggle-password:hover { color: #6366f1; }
+
+        .login-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white; border: none; border-radius: 10px;
+            font-size: 16px; font-weight: 600; font-family: inherit;
+            cursor: pointer; transition: all 0.2s; margin-top: 8px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+        }
+
+        .login-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+        .error-box {
+            background: #fee2e2; border: 1px solid #fca5a5;
+            border-radius: 10px; padding: 12px 16px;
+            color: #991b1b; font-size: 14px;
+            display: none; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .error-box.show { display: flex; }
+
+        .hint-box {
+            background: #f0f9ff; border: 1px solid #bae6fd;
+            border-radius: 10px; padding: 12px 16px;
+            color: #0369a1; font-size: 13px; margin-top: 20px;
+            text-align: center;
+        }
+
+        .hint-box strong { display: block; margin-bottom: 4px; }
+
+        .spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: white; border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .api-indicator {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; color: #94a3b8; margin-top: 16px;
+            justify-content: center;
+        }
+
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; }
+        .dot.online { background: #10b981; }
+        .dot.offline { background: #f59e0b; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-logo">
+            <div class="icon"><i class="fas fa-layer-group"></i></div>
+            <h1>作品集管理系統</h1>
+            <p>請登入以繼續</p>
+        </div>
+
+        <div class="error-box" id="errorBox">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText">使用者名稱或密碼錯誤</span>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label class="form-label" for="username">使用者名稱</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" class="form-input" id="username"
+                        placeholder="請輸入使用者名稱" autocomplete="username" autofocus>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">密碼</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="form-input" id="password"
+                        placeholder="請輸入密碼" autocomplete="current-password">
+                    <button type="button" class="toggle-password" onclick="togglePwd()" id="toggleBtn">
+                        <i class="fas fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> 登入
+            </button>
+        </form>
+
+        <div class="hint-box">
+            <strong>預設帳號</strong>
+            帳號：<code>admin</code> &nbsp;｜&nbsp; 密碼：<code>admin123</code>
+        </div>
+
+        <div class="api-indicator">
+            <div class="dot" id="apiDot"></div>
+            <span id="apiStatus">檢查 API 連線中...</span>
+        </div>
+    </div>
+
+    <script>
+        const API = 'http://localhost:8080/api';
+
+        // 已登入則直接跳轉
+        if (localStorage.getItem('authToken')) {
+            window.location.href = 'index.html';
+        }
+
+        // 切換密碼顯示
+        function togglePwd() {
+            const pwd = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                pwd.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        // 顯示錯誤
+        function showError(msg) {
+            const box = document.getElementById('errorBox');
+            document.getElementById('errorText').textContent = msg;
+            box.classList.add('show');
+            setTimeout(() => box.classList.remove('show'), 5000);
+        }
+
+        // 設定 Loading 狀態
+        function setLoading(loading) {
+            const btn = document.getElementById('loginBtn');
+            if (loading) {
+                btn.disabled = true;
+                btn.innerHTML = '<div class="spinner"></div> 登入中...';
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> 登入';
+            }
+        }
+
+        // 檢查 API 狀態
+        async function checkApi() {
+            try {
+                const res = await fetch(`${API}/projects`, {
+                    signal: AbortSignal.timeout(3000)
+                });
+                if (res.ok || res.status === 401) {
+                    document.getElementById('apiDot').className = 'dot online';
+                    document.getElementById('apiStatus').textContent = 'API 連線正常';
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                document.getElementById('apiDot').className = 'dot offline';
+                document.getElementById('apiStatus').textContent = 'API 離線（使用本地模式）';
+            }
+        }
+
+        // 登入表單提交
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showError('請填寫使用者名稱和密碼');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                // 嘗試呼叫後端 API 登入
+                const res = await fetch(`${API}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                    signal: AbortSignal.timeout(5000)
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.token) {
+                    localStorage.setItem('authToken', data.token);
+                    window.location.href = 'index.html';
+                } else {
+                    showError(data.message || '使用者名稱或密碼錯誤');
+                }
+            } catch (err) {
+                // API 無法連線 → 使用本地模式
+                console.warn('API 無法連線，切換本地模式:', err.message);
+                if (username === 'admin' && password === 'admin123') {
+                    localStorage.setItem('authToken', 'demo-token-' + Date.now());
+                    window.location.href = 'index.html';
+                } else {
+                    showError('使用者名稱或密碼錯誤');
+                }
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // 清除錯誤
+        ['username', 'password'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                document.getElementById('errorBox').classList.remove('show');
+            });
+        });
+
+        // 頁面載入時檢查 API
+        checkApi();
+    </script>
+</body>
+</html>

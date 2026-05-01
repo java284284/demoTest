@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專案管理 | 作品集管理系統</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-common.css">
+    <style>
+        /* 使用 admin/index.html 中的相同樣式 */
+        :root {
+            --admin-primary: #6366f1;
+            --admin-secondary: #8b5cf6;
+            --admin-success: #10b981;
+            --admin-warning: #f59e0b;
+            --admin-danger: #ef4444;
+            --admin-dark: #1e293b;
+            --admin-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--admin-light);
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--admin-dark);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .sidebar-logo i {
+            font-size: 28px;
+            color: var(--admin-primary);
+        }
+
+        .sidebar-nav {
+            padding: 16px 0;
+        }
+
+        .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .nav-section-title {
+            padding: 8px 24px;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            display: block;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link.active {
+            color: white;
+            background: var(--admin-primary);
+            border-left: 3px solid white;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 16px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--admin-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--admin-danger);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 32px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--admin-dark);
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--admin-dark);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--admin-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-danger {
+            background: var(--admin-danger);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn.edit {
+            background: #dbeafe;
+            color: #3b82f6;
+        }
+
+        .action-btn.edit:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .action-btn.delete {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .action-btn.delete:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top-color: var(--admin-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: fixed;
+                top: 16px;
+                left: 16px;
+                z-index: 101;
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                border: none;
+                background: var(--admin-dark);
+                color: white;
+                cursor: pointer;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #e2e8f0;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--admin-primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .file-upload i {
+            font-size: 48px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .image-preview {
+            margin-top: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 8px;
+        }
+
+        .image-preview .remove-image {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--admin-danger);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* Tags Input */
+        .tags-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            min-height: 48px;
+        }
+
+        .tags-input:focus-within {
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: var(--admin-primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .tags-input input {
+            border: none;
+            outline: none;
+            padding: 4px;
+            flex: 1;
+            min-width: 100px;
+            font-family: inherit;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .pagination button {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--admin-primary);
+            color: white;
+            border-color: var(--admin-primary);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination button.active {
+            background: var(--admin-primary);
+            color: white;
+            border-color: var(--admin-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-layer-group"></i>
+                    <span>作品集管理</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">主要功能</div>
+                    <a href="index.html" class="nav-item">
+                        <div class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>儀表板</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">內容管理</div>
+                    <a href="projects.html" class="nav-item">
+                        <div class="nav-link active">
+                            <i class="fas fa-briefcase"></i>
+                            <span>專案管理</span>
+                        </div>
+                    </a>
+                    <a href="skills.html" class="nav-item">
+                        <div class="nav-link">
+                            <i class="fas fa-tools"></i>
+                            <span>技能管理</span>
+                        </div>
+                    </a>
+                    <a href="experiences.html" class="nav-item">
+                        <div class="nav-link">
+                            <i class="fas fa-briefcase"></i>
+                            <span>經歷管理</span>
+                        </div>
+                    </a>
+                    <a href="educations.html" class="nav-item">
+                        <div class="nav-link">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>教育管理</span>
+                        </div>
+                    </a>
+                    <a href="certifications.html" class="nav-item">
+                        <div class="nav-link">
+                            <i class="fas fa-certificate"></i>
+                            <span>認證管理</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">其他</div>
+                    <a href="messages.html" class="nav-item">
+                        <div class="nav-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>聯絡訊息</span>
+                        </div>
+                    </a>
+                    <a href="../index.html" class="nav-item">
+                        <div class="nav-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>查看網站</span>
+                        </div>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name">管理員</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> 登出
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">專案管理</h1>
+                    <p class="page-subtitle">管理您的作品集專案</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <i class="fas fa-plus"></i> 新增專案
+                </button>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">專案列表</h2>
+                    <div style="display: flex; gap: 12px;">
+                        <select class="form-select" style="width: auto;" onchange="filterByType(this.value)">
+                            <option value="">所有類型</option>
+                            <option value="ecommerce">電商平台</option>
+                            <option value="dashboard">管理後台</option>
+                            <option value="mobile">行動應用</option>
+                            <option value="website">網站</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>專案名稱</th>
+                                <th>類型</th>
+                                <th>客戶</th>
+                                <th>狀態</th>
+                                <th>日期</th>
+                                <th width="100">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTable">
+                            <!-- 將由 JavaScript 動態填充 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="pagination">
+                    <!-- 將由 JavaScript 動態填充 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">新增專案</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <input type="hidden" id="projectId">
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="name">專案名稱 *</label>
+                        <input type="text" class="form-input" id="name" required placeholder="輸入專案名稱">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="type">專案類型</label>
+                            <select class="form-select" id="type">
+                                <option value="ecommerce">電商平台</option>
+                                <option value="dashboard">管理後台</option>
+                                <option value="mobile">行動應用</option>
+                                <option value="website">網站</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="status">狀態</label>
+                            <select class="form-select" id="status">
+                                <option value="completed">已完成</option>
+                                <option value="in_progress">進行中</option>
+                                <option value="planned">計劃中</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="description">專案描述</label>
+                        <textarea class="form-textarea" id="description" rows="4" placeholder="描述專案內容、功能和技術棧"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="startDate">開始日期</label>
+                            <input type="date" class="form-input" id="startDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="endDate">結束日期</label>
+                            <input type="date" class="form-input" id="endDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="client">客戶名稱</label>
+                        <input type="text" class="form-input" id="client" placeholder="輸入客戶名稱">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="demoUrl">Demo URL</label>
+                            <input type="url" class="form-input" id="demoUrl" placeholder="https://example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="repoUrl">Repository URL</label>
+                            <input type="url" class="form-input" id="repoUrl" placeholder="https://github.com/...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">標籤</label>
+                        <div class="tags-input" id="tagsContainer">
+                            <input type="text" id="tagInput" placeholder="輸入標籤後按 Enter">
+                        </div>
+                        <input type="hidden" id="tags" value="">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">專案圖片</label>
+                        <div class="file-upload" onclick="document.getElementById('imageInput').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>點擊或拖曳圖片至此</p>
+                            <p style="font-size: 12px; color: #94a3b8; margin-top: 8px;">支援 JPG, PNG, WebP</p>
+                            <input type="file" id="imageInput" accept="image/*" onchange="handleImageUpload(event)">
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" src="" alt="預覽">
+                            <button type="button" class="remove-image" onclick="removeImage()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" id="imageUrl">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="displayOrder">顯示順序</label>
+                            <input type="number" class="form-input" id="displayOrder" value="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="featured">
+                                <input type="checkbox" id="featured" style="margin-right: 8px;">
+                                設為精選專案
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveProject()">
+                    <i class="fas fa-save"></i> 儲存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="../js/api-service.js"></script>
+    <script>
+        // 檢查登入狀態
+        if (!localStorage.getItem('authToken')) {
+            window.location.href = 'login.html';
+        }
+
+        let currentPage = 0;
+        let totalPages = 0;
+        let currentTags = [];
+        let currentImageFile = null;
+
+        // 切換 Sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // 登出
+        function logout() {
+            if (confirm('確定要登出嗎？')) {
+                localStorage.removeItem('authToken');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // 顯示加載
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        // 隱藏加載
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        // 載入專案列表
+        async function loadProjects(page = 0, type = '') {
+            showLoading();
+            try {
+                const params = { page, size: 10 };
+                if (type) params.type = type;
+                
+                const data = await apiService.getProjects(params);
+                const projects = data.content || data || [];
+                totalPages = data.totalPages || 1;
+                currentPage = data.number || 0;
+
+                const tbody = document.getElementById('projectsTable');
+                tbody.innerHTML = projects.map(project => `
+                    <tr>
+                        <td><strong>${project.name || '未命名'}</strong></td>
+                        <td>${getTypeLabel(project.type)}</td>
+                        <td>${project.client || '-'}</td>
+                        <td>
+                            <span class="badge ${getStatusClass(project.status)}">
+                                ${getStatusLabel(project.status)}
+                            </span>
+                        </td>
+                        <td>${project.startDate ? new Date(project.startDate).toLocaleDateString('zh-TW') : '-'}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn edit" onclick="editProject(${project.id})" title="編輯">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteProject(${project.id})" title="刪除">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                renderPagination();
+            } catch (error) {
+                console.error('載入專案失敗:', error);
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                'ecommerce': '電商平台',
+                'dashboard': '管理後台',
+                'mobile': '行動應用',
+                'website': '網站',
+                'other': '其他'
+            };
+            return labels[type] || type || '-';
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'completed': '已完成',
+                'in_progress': '進行中',
+                'planned': '計劃中'
+            };
+            return labels[status] || status || '-';
+        }
+
+        function getStatusClass(status) {
+            const classes = {
+                'completed': 'badge-success',
+                'in_progress': 'badge-warning',
+                'planned': 'badge-info'
+            };
+            return classes[status] || 'badge-info';
+        }
+
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            let html = '';
+            
+            if (currentPage > 0) {
+                html += `<button onclick="loadProjects(${currentPage - 1})">上一頁</button>`;
+            }
+            
+            for (let i = 0; i < totalPages; i++) {
+                html += `<button class="${i === currentPage ? 'active' : ''}" onclick="loadProjects(${i})">${i + 1}</button>`;
+            }
+            
+            if (currentPage < totalPages - 1) {
+                html += `<button onclick="loadProjects(${currentPage + 1})">下一頁</button>`;
+            }
+            
+            pagination.innerHTML = html;
+        }
+
+        function filterByType(type) {
+            loadProjects(0, type);
+        }
+
+        // Modal 操作
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = '新增專案';
+            document.getElementById('projectForm').reset();
+            document.getElementById('projectId').value = '';
+            currentTags = [];
+            currentImageFile = null;
+            renderTags();
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function editProject(id) {
+            // 在實際應用中，這裡應該從 API 獲取專案詳情
+            // 這裡我們先打開 modal，實際編輯功能需要連接 API
+            openAddModal();
+            document.getElementById('modalTitle').textContent = '編輯專案';
+            document.getElementById('projectId').value = id;
+            
+            // 模擬填充數據（實際應該從 API 獲取）
+            // apiService.getProjectById(id).then(project => fillForm(project));
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        async function saveProject() {
+            const formData = {
+                name: document.getElementById('name').value,
+                type: document.getElementById('type').value,
+                status: document.getElementById('status').value,
+                description: document.getElementById('description').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                client: document.getElementById('client').value,
+                demoUrl: document.getElementById('demoUrl').value,
+                repoUrl: document.getElementById('repoUrl').value,
+                tags: currentTags,
+                imageUrl: document.getElementById('imageUrl').value,
+                displayOrder: parseInt(document.getElementById('displayOrder').value) || 0,
+                featured: document.getElementById('featured').checked
+            };
+
+            if (!formData.name) {
+                alert('請輸入專案名稱');
+                return;
+            }
+
+            showLoading();
+            try {
+                const projectId = document.getElementById('projectId').value;
+                if (projectId) {
+                    await apiService.updateProject(projectId, formData);
+                    alert('專案已更新');
+                } else {
+                    await apiService.createProject(formData);
+                    alert('專案已建立');
+                }
+                closeModal();
+                loadProjects(currentPage);
+            } catch (error) {
+                console.error('儲存失敗:', error);
+                alert('儲存失敗，請稍後再試');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function deleteProject(id) {
+            if (confirm('確定要刪除此專案嗎？此操作無法復原。')) {
+                showLoading();
+                try {
+                    await apiService.deleteProject(id);
+                    alert('專案已刪除');
+                    loadProjects(currentPage);
+                } catch (error) {
+                    console.error('刪除失敗:', error);
+                    alert('刪除失敗，請稍後再試');
+                } finally {
+                    hideLoading();
+                }
+            }
+        }
+
+        // Tags 處理
+        document.getElementById('tagInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const tag = this.value.trim();
+                if (tag && !currentTags.includes(tag)) {
+                    currentTags.push(tag);
+                    this.value = '';
+                    renderTags();
+                }
+            }
+        });
+
+        function renderTags() {
+            const container = document.getElementById('tagsContainer');
+            const input = document.getElementById('tagInput');
+            
+            // 移除現有標籤
+            container.querySelectorAll('.tag').forEach(tag => tag.remove());
+            
+            // 添加標籤
+            currentTags.forEach((tag, index) => {
+                const tagEl = document.createElement('span');
+                tagEl.className = 'tag';
+                tagEl.innerHTML = `${tag} <span class="tag-remove" onclick="removeTag(${index})">&times;</span>`;
+                container.insertBefore(tagEl, input);
+            });
+        }
+
+        function removeTag(index) {
+            currentTags.splice(index, 1);
+            renderTags();
+        }
+
+        // 圖片上傳處理
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                alert('請選擇圖片檔案');
+                return;
+            }
+
+            currentImageFile = file;
+
+            // 顯示預覽
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('previewImg').src = e.target.result;
+                document.getElementById('imagePreview').style.display = 'inline-block';
+                // 在實際應用中，這裡應該上傳到伺服器
+                document.getElementById('imageUrl').value = e.target.result; // 使用 base64 作為臨時解決方案
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            currentImageFile = null;
+            document.getElementById('imageInput').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('imageUrl').value = '';
+        }
+
+        // 頁面載入時初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProjects();
+        });
+    </script>
+</body>
+</html>

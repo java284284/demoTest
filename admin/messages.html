@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡訊息 | 後台管理系統</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-common.css">
+</head>
+<body>
+<div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><div class="sidebar-logo"><i class="fas fa-layer-group"></i><span>作品集管理</span></div></div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">主要功能</div>
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>儀表板</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">內容管理</div>
+                <a href="projects.html" class="nav-link"><i class="fas fa-briefcase"></i><span>專案管理</span></a>
+                <a href="skills.html" class="nav-link"><i class="fas fa-tools"></i><span>技能管理</span></a>
+                <a href="experiences.html" class="nav-link"><i class="fas fa-building"></i><span>經歷管理</span></a>
+                <a href="educations.html" class="nav-link"><i class="fas fa-graduation-cap"></i><span>教育管理</span></a>
+                <a href="certifications.html" class="nav-link"><i class="fas fa-certificate"></i><span>認證管理</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">其他</div>
+                <a href="messages.html" class="nav-link active"><i class="fas fa-envelope"></i><span>聯絡訊息</span></a>
+                <a href="../portfolio.html" class="nav-link" target="_blank"><i class="fas fa-external-link-alt"></i><span>查看網站</span></a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info"><div class="user-avatar"><i class="fas fa-user"></i></div><div class="user-details"><div class="user-name">管理員</div><div class="user-role">Administrator</div></div></div>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> 登出</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div><h1 class="page-title">聯絡訊息</h1><p class="page-subtitle">查看訪客傳送的聯絡訊息</p></div>
+            <div style="display:flex;gap:10px;">
+                <select class="form-select" style="width:auto;" onchange="filterMessages(this.value)" id="statusFilter">
+                    <option value="">所有訊息</option>
+                    <option value="UNREAD">未讀</option>
+                    <option value="READ">已讀</option>
+                    <option value="REPLIED">已回覆</option>
+                </select>
+            </div>
+        </div>
+        <div id="messagesList"></div>
+    </main>
+</div>
+
+<!-- 查看訊息 Modal -->
+<div class="modal-overlay" id="msgModal">
+    <div class="modal" style="max-width:700px;">
+        <div class="modal-header">
+            <h2 class="modal-title">訊息詳情</h2>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                <div>
+                    <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">寄件人</div>
+                    <div style="font-weight:600;" id="detailName"></div>
+                </div>
+                <div>
+                    <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">電子郵件</div>
+                    <div id="detailEmail"></div>
+                </div>
+                <div>
+                    <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">主旨</div>
+                    <div style="font-weight:500;" id="detailSubject"></div>
+                </div>
+                <div>
+                    <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">收到時間</div>
+                    <div id="detailDate"></div>
+                </div>
+            </div>
+            <div style="background:#f8fafc;border-radius:10px;padding:16px;">
+                <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">訊息內容</div>
+                <div id="detailMessage" style="line-height:1.8;color:#334155;white-space:pre-wrap;"></div>
+            </div>
+            <div style="margin-top:16px;">
+                <label class="form-label">狀態</label>
+                <select class="form-select" id="detailStatus" style="width:auto;">
+                    <option value="UNREAD">未讀</option>
+                    <option value="READ">已讀</option>
+                    <option value="REPLIED">已回覆</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">關閉</button>
+            <button class="btn btn-primary" onclick="updateStatus()"><i class="fas fa-save"></i> 更新狀態</button>
+        </div>
+    </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay" style="display:none;"><div class="spinner"></div></div>
+
+<script src="admin-common.js"></script>
+<script>
+const API = 'http://localhost:8080/api';
+let currentMsgId = null;
+
+const statusMap = {
+    UNREAD: { label: '未讀', cls: 'badge-danger' },
+    READ: { label: '已讀', cls: 'badge-info' },
+    REPLIED: { label: '已回覆', cls: 'badge-success' }
+};
+
+async function loadMessages(status = '') {
+    showLoading();
+    try {
+        const url = status ? `${API}/contact?status=${status}` : `${API}/contact`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const list = data.content || data || [];
+        const container = document.getElementById('messagesList');
+        if (!list.length) {
+            container.innerHTML = '<div style="text-align:center;padding:60px;color:#94a3b8;"><i class="fas fa-inbox" style="font-size:48px;margin-bottom:16px;display:block;"></i>暫無訊息</div>';
+            return;
+        }
+        container.innerHTML = list.map(m => {
+            const s = statusMap[m.status] || statusMap.UNREAD;
+            return `
+            <div class="message-card ${m.status === 'UNREAD' ? 'unread' : ''}" onclick="viewMessage(${m.id})" style="cursor:pointer;">
+                <div class="message-header">
+                    <div>
+                        <div class="message-sender">${esc(m.name)}</div>
+                        <div class="message-email"><i class="fas fa-envelope" style="font-size:11px;"></i> ${esc(m.email)}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span class="badge ${s.cls}">${s.label}</span>
+                        <button class="action-btn delete" onclick="event.stopPropagation();deleteMsg(${m.id})" title="刪除"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="message-subject">${esc(m.subject||'（無主旨）')}</div>
+                <div class="message-body">${esc((m.message||'').substring(0,150))}${(m.message||'').length > 150 ? '...' : ''}</div>
+                <div class="message-meta">
+                    <span class="message-date"><i class="fas fa-clock"></i> ${formatDate(m.createdAt)}</span>
+                </div>
+            </div>`;
+        }).join('');
+    } catch(e) {
+        document.getElementById('messagesList').innerHTML = '<div style="text-align:center;padding:40px;color:#ef4444;">⚠️ 無法連接後端 API，請確認服務已啟動</div>';
+    } finally { hideLoading(); }
+}
+
+function filterMessages(status) { loadMessages(status); }
+
+async function viewMessage(id) {
+    try {
+        const res = await fetch(`${API}/contact/${id}`);
+        const m = await res.json();
+        currentMsgId = id;
+        document.getElementById('detailName').textContent = m.name || '';
+        document.getElementById('detailEmail').textContent = m.email || '';
+        document.getElementById('detailSubject').textContent = m.subject || '（無主旨）';
+        document.getElementById('detailDate').textContent = formatDate(m.createdAt);
+        document.getElementById('detailMessage').textContent = m.message || '';
+        document.getElementById('detailStatus').value = m.status || 'UNREAD';
+        document.getElementById('msgModal').classList.add('active');
+        // 自動標記為已讀
+        if (m.status === 'UNREAD') {
+            await fetch(`${API}/contact/${id}/status`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'READ' })
+            });
+            document.getElementById('detailStatus').value = 'READ';
+            loadMessages(document.getElementById('statusFilter').value);
+        }
+    } catch(e) { showToast('無法載入訊息', 'error'); }
+}
+
+function closeModal() { document.getElementById('msgModal').classList.remove('active'); currentMsgId = null; }
+
+async function updateStatus() {
+    if (!currentMsgId) return;
+    const status = document.getElementById('detailStatus').value;
+    try {
+        await fetch(`${API}/contact/${currentMsgId}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status })
+        });
+        closeModal();
+        loadMessages(document.getElementById('statusFilter').value);
+        showToast('狀態已更新', 'success');
+    } catch(e) { showToast('更新失敗', 'error'); }
+}
+
+async function deleteMsg(id) {
+    if (!confirm('確定要刪除此訊息嗎？')) return;
+    showLoading();
+    try {
+        await fetch(`${API}/contact/${id}`, { method: 'DELETE' });
+        loadMessages(document.getElementById('statusFilter').value);
+        showToast('訊息已刪除', 'success');
+    } catch(e) { showToast('刪除失敗', 'error'); }
+    finally { hideLoading(); }
+}
+
+document.addEventListener('DOMContentLoaded', () => loadMessages());
+</script>
+</body>
+</html>

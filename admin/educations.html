@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育管理 | 後台管理系統</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-common.css">
+</head>
+<body>
+<div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><div class="sidebar-logo"><i class="fas fa-layer-group"></i><span>作品集管理</span></div></div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">主要功能</div>
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>儀表板</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">內容管理</div>
+                <a href="projects.html" class="nav-link"><i class="fas fa-briefcase"></i><span>專案管理</span></a>
+                <a href="skills.html" class="nav-link"><i class="fas fa-tools"></i><span>技能管理</span></a>
+                <a href="experiences.html" class="nav-link"><i class="fas fa-building"></i><span>經歷管理</span></a>
+                <a href="educations.html" class="nav-link active"><i class="fas fa-graduation-cap"></i><span>教育管理</span></a>
+                <a href="certifications.html" class="nav-link"><i class="fas fa-certificate"></i><span>認證管理</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">其他</div>
+                <a href="messages.html" class="nav-link"><i class="fas fa-envelope"></i><span>聯絡訊息</span></a>
+                <a href="../portfolio.html" class="nav-link" target="_blank"><i class="fas fa-external-link-alt"></i><span>查看網站</span></a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info"><div class="user-avatar"><i class="fas fa-user"></i></div><div class="user-details"><div class="user-name">管理員</div><div class="user-role">Administrator</div></div></div>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> 登出</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div><h1 class="page-title">教育管理</h1><p class="page-subtitle">管理您的學歷背景</p></div>
+            <button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增學歷</button>
+        </div>
+        <div class="content-card">
+            <div class="card-header"><h2 class="card-title">學歷列表</h2></div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>學位</th><th>學校</th><th>科系</th><th>期間</th><th>描述</th><th width="100">操作</th></tr></thead>
+                    <tbody id="eduTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="eduModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle">新增學歷</h2>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="eduId">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">學位 *</label>
+                    <select class="form-select" id="degree">
+                        <option value="博士">博士</option>
+                        <option value="碩士">碩士</option>
+                        <option value="學士">學士</option>
+                        <option value="專科">專科</option>
+                        <option value="高中">高中</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">學校名稱 *</label>
+                    <input type="text" class="form-input" id="school" placeholder="例：國立台灣大學">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">科系 / 主修</label>
+                <input type="text" class="form-input" id="field" placeholder="例：資訊工程學系">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">入學日期</label>
+                    <input type="date" class="form-input" id="startDate">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">畢業日期</label>
+                    <input type="date" class="form-input" id="endDate">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">描述（研究方向、成就等）</label>
+                <textarea class="form-textarea" id="description" rows="3" placeholder="例：研究領域：人機互動、使用者體驗設計..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">顯示順序</label>
+                <input type="number" class="form-input" id="displayOrder" value="0" min="0">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" onclick="saveEdu()"><i class="fas fa-save"></i> 儲存</button>
+        </div>
+    </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay" style="display:none;"><div class="spinner"></div></div>
+
+<script src="admin-common.js"></script>
+<script>
+const API = 'http://localhost:8080/api';
+
+async function loadEducations() {
+    showLoading();
+    try {
+        const res = await fetch(`${API}/educations`);
+        const data = await res.json();
+        const list = data.content || data || [];
+        document.getElementById('eduTable').innerHTML = list.length ? list.map(e => `
+            <tr>
+                <td><span class="badge badge-purple">${esc(e.degree)}</span></td>
+                <td><strong>${esc(e.school)}</strong></td>
+                <td>${esc(e.field||'-')}</td>
+                <td style="font-size:13px;color:#64748b;">${formatDateRange(e.startDate, e.endDate)}</td>
+                <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#64748b;">${esc(e.description||'-')}</td>
+                <td><div class="actions">
+                    <button class="action-btn edit" onclick="editEdu(${e.id})"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn delete" onclick="deleteEdu(${e.id})"><i class="fas fa-trash"></i></button>
+                </div></td>
+            </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:40px;">暫無學歷資料</td></tr>';
+    } catch(e) {
+        document.getElementById('eduTable').innerHTML = '<tr><td colspan="6" style="text-align:center;color:#ef4444;">⚠️ 無法連接後端 API</td></tr>';
+    } finally { hideLoading(); }
+}
+
+function openModal(edu = null) {
+    document.getElementById('modalTitle').textContent = edu ? '編輯學歷' : '新增學歷';
+    document.getElementById('eduId').value = edu?.id || '';
+    document.getElementById('degree').value = edu?.degree || '學士';
+    document.getElementById('school').value = edu?.school || '';
+    document.getElementById('field').value = edu?.field || '';
+    document.getElementById('startDate').value = edu?.startDate?.substring(0,10) || '';
+    document.getElementById('endDate').value = edu?.endDate?.substring(0,10) || '';
+    document.getElementById('description').value = edu?.description || '';
+    document.getElementById('displayOrder').value = edu?.displayOrder || 0;
+    document.getElementById('eduModal').classList.add('active');
+}
+
+function closeModal() { document.getElementById('eduModal').classList.remove('active'); }
+
+async function editEdu(id) {
+    try {
+        const res = await fetch(`${API}/educations/${id}`);
+        openModal(await res.json());
+    } catch(e) { openModal({ id }); }
+}
+
+async function saveEdu() {
+    const id = document.getElementById('eduId').value;
+    const data = {
+        degree: document.getElementById('degree').value,
+        school: document.getElementById('school').value,
+        field: document.getElementById('field').value,
+        startDate: document.getElementById('startDate').value || null,
+        endDate: document.getElementById('endDate').value || null,
+        description: document.getElementById('description').value,
+        displayOrder: parseInt(document.getElementById('displayOrder').value) || 0
+    };
+    if (!data.school) { alert('請填寫學校名稱'); return; }
+    showLoading();
+    try {
+        const res = await fetch(id ? `${API}/educations/${id}` : `${API}/educations`, {
+            method: id ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error();
+        closeModal(); loadEducations();
+        showToast(id ? '學歷已更新' : '學歷已新增', 'success');
+    } catch(e) { showToast('儲存失敗', 'error'); }
+    finally { hideLoading(); }
+}
+
+async function deleteEdu(id) {
+    if (!confirm('確定要刪除此學歷嗎？')) return;
+    showLoading();
+    try {
+        await fetch(`${API}/educations/${id}`, { method: 'DELETE' });
+        loadEducations(); showToast('學歷已刪除', 'success');
+    } catch(e) { showToast('刪除失敗', 'error'); }
+    finally { hideLoading(); }
+}
+
+document.addEventListener('DOMContentLoaded', loadEducations);
+</script>
+</body>
+</html>

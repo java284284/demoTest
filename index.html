@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="陳小明 - 資深前端工程師，專注於創造優質的使用者體驗">
+    <meta name="keywords" content="前端工程師,網頁開發,React,JavaScript,UI/UX">
+    <meta name="author" content="陳小明">
+    <title>陳小明 | 資深前端工程師</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-text">陳小明</span>
+                <span class="logo-dot"></span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#home" class="nav-link active">首頁</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">關於</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">專業能力</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">精選作品</a></li>
+                <li class="nav-item"><a href="#experience" class="nav-link">經歷</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">聯絡</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="導航選單">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 首頁區塊 -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">開放接案中</div>
+            <h1 class="hero-title">
+                你好，我是<br>
+                <span class="highlight">陳小明</span>
+            </h1>
+            <p class="hero-subtitle">資深前端工程師 · UI/UX 設計師 · 技術顧問</p>
+            <p class="hero-description">
+                專注於打造卓越的數位體驗，將創意轉化為實際的商業價值。<br>
+                擁有 5+ 年實戰經驗，協助超過 50 家企業實現數位轉型。
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <span>查看作品</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span>預約諮詢</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="50">0</span>
+                    <span class="stat-label">完成專案</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="30">0</span>
+                    <span class="stat-label">滿意客戶</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="5">0</span>
+                    <span class="stat-label">年經驗</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>向下捲動</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- 關於我區塊 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">關於我</span>
+                <h2 class="section-title">用技術創造價值</h2>
+                <p class="section-subtitle">
+                    不僅僅是寫程式，更是為客戶解決問題、創造商機
+                </p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-wrapper">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="image-decoration"></div>
+                    </div>
+                    <div class="about-achievements">
+                        <div class="achievement">
+                            <span class="achievement-number">5+</span>
+                            <span class="achievement-label">年專業經驗</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>我是誰？</h3>
+                    <p>
+                        我是一名熱情的前端工程師，畢業於國立台灣大學資訊工程研究所。
+                        在过去 5 年的職業生涯中，我專注於前端技術與使用者體驗設計，
+                        致力於創造美觀、高效、易用的數位產品。
+                    </p>
+                    <p>
+                        我相信好的技術應該服務於人，因此我不斷學習最新的技術趨勢，
+                        並將其實際應用於解決客戶的商業問題。從電商平台到企業管理系統，
+                        從行動應用到數據可視化，我都有豐富的實戰經驗。
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>國立台灣大學碩士</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>AWS 認證開發工程師</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Google UX 設計認證</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-outline">
+                        <span>下載履歷</span>
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 專業能力區塊 -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">專業能力</span>
+                <h2 class="section-title">技術棧與專長</h2>
+                <p class="section-subtitle">
+                    掌握現代化技術棧，提供全方位的解決方案
+                </p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3>前端開發</h3>
+                    <p>React、Vue、TypeScript、Next.js</p>
+                    <div class="skill-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>React</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>後端開發</h3>
+                    <p>Node.js、Express、Spring Boot</p>
+                    <div class="skill-tags">
+                        <span>Node.js</span>
+                        <span>Express</span>
+                        <span>RESTful API</span>
+                        <span>GraphQL</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>資料庫</h3>
+                    <p>MySQL、PostgreSQL、MongoDB</p>
+                    <div class="skill-tags">
+                        <span>MySQL</span>
+                        <span>PostgreSQL</span>
+                        <span>MongoDB</span>
+                        <span>Redis</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>UI/UX 設計</h3>
+                    <p>Figma、Adobe XD、使用者研究</p>
+                    <div class="skill-tags">
+                        <span>Figma</span>
+                        <span>Adobe XD</span>
+                        <span>Wireframing</span>
+                        <span>Prototyping</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>行動開發</h3>
+                    <p>React Native、Flutter</p>
+                    <div class="skill-tags">
+                        <span>React Native</span>
+                        <span>Flutter</span>
+                        <span>iOS</span>
+                        <span>Android</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>雲端部署</h3>
+                    <p>AWS、GCP、Docker、Kubernetes</p>
+                    <div class="skill-tags">
+                        <span>AWS</span>
+                        <span>Docker</span>
+                        <span>CI/CD</span>
+                        <span>Kubernetes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選作品區塊 -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">精選作品</span>
+                <h2 class="section-title">近期專案展示</h2>
+                <p class="section-subtitle">
+                    每一個專案都是用心打造，為客戶創造真實的商業價值
+                </p>
+            </div>
+            <div class="projects-grid" id="projects-grid">
+                <div class="project-card featured">
+                    <div class="project-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" title="查看網站">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link" title="查看程式碼">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span>電商平台</span>
+                            <span>React</span>
+                            <span>Node.js</span>
+                        </div>
+                        <h3>現代電商平台</h3>
+                        <p>完整的電商解決方案，包含商品管理、購物車、金流整合、會員系統等功能，支援多門市管理。</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> 2023年</span>
+                            <span><i class="fas fa-users"></i> 服務客戶：知名品牌電商</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" title="查看網站">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link" title="查看程式碼">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span>管理後台</span>
+                            <span>Vue.js</span>
+                            <span>數據可視化</span>
+                        </div>
+                        <h3>企業管理儀表板</h3>
+                        <p>為企業打造的數據分析平台，提供即時數據監控、報表生成、權限管理等功能。</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> 2023年</span>
+                            <span><i class="fas fa-users"></i> 服務客戶：科技公司</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-mobile"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" title="查看應用">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link" title="查看程式碼">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span>行動應用</span>
+                            <span>React Native</span>
+                            <span>跨平台</span>
+                        </div>
+                        <h3>健康生活管理 App</h3>
+                        <p>整合運動追蹤、飲食記錄、健康數據分析的行動應用，支援 iOS 和 Android 平台。</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-calendar"></i> 2022年</span>
+                            <span><i class="fas fa-users"></i> 服務客戶：新創公司</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="projects-cta">
+                <a href="#contact" class="btn btn-primary">
+                    <span>查看更多作品</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作經歷區塊 -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">工作經歷</span>
+                <h2 class="section-title">職業歷程</h2>
+                <p class="section-subtitle">
+                    從初級工程師到資深工程師，不斷成長與精進
+                </p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2022 - 至今</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <h3>資深前端工程師</h3>
+                            <h4>科技股份有限公司</h4>
+                            <p>負責公司核心產品的前端架構設計與開發，帶領 5 人團隊完成多個重要專案。推動技術棧升級，引入 React 和 TypeScript，提升開發效率 40%。</p>
+                            <div class="timeline-skills">
+                                <span>React</span>
+                                <span>TypeScript</span>
+                                <span>Team Lead</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2020 - 2021</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <h3>前端工程師</h3>
+                            <h4>創新網路公司</h4>
+                            <p>參與電商平台開發，負責使用者介面開發和效能優化。與設計團隊緊密合作，實現高品質的使用者體驗，提升轉換率 25%。</p>
+                            <div class="timeline-skills">
+                                <span>Vue.js</span>
+                                <span>Nuxt.js</span>
+                                <span>Performance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <span class="timeline-year">2019 - 2020</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-card">
+                            <h3>初級工程師</h3>
+                            <h4>數位解決方案公司</h4>
+                            <p>參與多個客戶專案的開發，累積了紮實的網頁開發基礎。學習並實踐敏捷開發方法，與團隊合作交付高品質的解決方案。</p>
+                            <div class="timeline-skills">
+                                <span>JavaScript</span>
+                                <span>jQuery</span>
+                                <span>Agile</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育背景與認證區塊 -->
+    <section class="education" id="education">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">教育背景</span>
+                <h2 class="section-title">學歷與認證</h2>
+                <p class="section-subtitle">
+                    持續學習，不斷精進專業能力
+                </p>
+            </div>
+            <div class="education-grid">
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="education-content">
+                        <h3>碩士</h3>
+                        <h4>國立台灣大學 · 資訊工程學系</h4>
+                        <p>研究領域：人機互動、使用者體驗設計</p>
+                        <span class="education-year">2017 - 2019</span>
+                    </div>
+                </div>
+                <div class="education-card">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="education-content">
+                        <h3>學士</h3>
+                        <h4>國立台灣科技大學 · 資訊管理學系</h4>
+                        <p>主修資訊系統開發，輔修設計相關課程</p>
+                        <span class="education-year">2013 - 2017</span>
+                    </div>
+                </div>
+            </div>
+            <div class="certifications">
+                <h3>專業認證</h3>
+                <div class="cert-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4>AWS Certified Developer</h4>
+                            <p>Amazon Web Services</p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4>Google UX Design Certificate</h4>
+                            <p>Google</p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">
+                            <i class="fab fa-meta"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4>Meta Front-End Developer</h4>
+                            <p>Meta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡區塊 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">聯絡我</span>
+                <h2 class="section-title">讓我們一起合作</h2>
+                <p class="section-subtitle">
+                    無論您是尋找合作夥伴的企業，還是有專案需要諮詢，都歡迎與我聯繫
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>電子郵件</h4>
+                            <p>chen@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>電話</h4>
+                            <p>+886 912 345 678</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>地點</h4>
+                            <p>台北市，台灣</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">您的姓名</label>
+                            <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">電子郵件</label>
+                            <input type="email" id="email" name="email" required placeholder="請輸入您的電子郵件">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">主題</label>
+                            <input type="text" id="subject" name="subject" placeholder="請輸入主題">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">訊息內容</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="請輸入您的訊息"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span>傳送訊息</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">陳小明</span>
+                    <p>資深前端工程師</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">首頁</a>
+                    <a href="#about">關於</a>
+                    <a href="#skills">專業能力</a>
+                    <a href="#projects">精選作品</a>
+                    <a href="#experience">經歷</a>
+                    <a href="#contact">聯絡</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 陳小明. 保留所有權利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api-service.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

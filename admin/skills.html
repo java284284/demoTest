@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技能管理 | 後台管理系統</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-common.css">
+</head>
+<body>
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo"><i class="fas fa-layer-group"></i><span>作品集管理</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">主要功能</div>
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>儀表板</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">內容管理</div>
+                <a href="projects.html" class="nav-link"><i class="fas fa-briefcase"></i><span>專案管理</span></a>
+                <a href="skills.html" class="nav-link active"><i class="fas fa-tools"></i><span>技能管理</span></a>
+                <a href="experiences.html" class="nav-link"><i class="fas fa-building"></i><span>經歷管理</span></a>
+                <a href="educations.html" class="nav-link"><i class="fas fa-graduation-cap"></i><span>教育管理</span></a>
+                <a href="certifications.html" class="nav-link"><i class="fas fa-certificate"></i><span>認證管理</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">其他</div>
+                <a href="messages.html" class="nav-link"><i class="fas fa-envelope"></i><span>聯絡訊息</span></a>
+                <a href="../portfolio.html" class="nav-link" target="_blank"><i class="fas fa-external-link-alt"></i><span>查看網站</span></a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-details"><div class="user-name">管理員</div><div class="user-role">Administrator</div></div>
+            </div>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> 登出</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div><h1 class="page-title">技能管理</h1><p class="page-subtitle">管理您的專業技能列表</p></div>
+            <button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> 新增技能</button>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">技能列表</h2>
+                <select class="form-select" style="width:auto;" onchange="filterByCategory(this.value)">
+                    <option value="">所有類別</option>
+                    <option value="前端開發">前端開發</option>
+                    <option value="後端開發">後端開發</option>
+                    <option value="資料庫">資料庫</option>
+                    <option value="UI/UX 設計">UI/UX 設計</option>
+                    <option value="行動開發">行動開發</option>
+                    <option value="雲端部署">雲端部署</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>技能名稱</th><th>類別</th><th>熟練度</th><th>圖示</th><th>排序</th><th width="100">操作</th></tr>
+                    </thead>
+                    <tbody id="skillsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="skillModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle">新增技能</h2>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="skillId">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">技能名稱 *</label>
+                    <input type="text" class="form-input" id="name" placeholder="例：React" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">類別 *</label>
+                    <select class="form-select" id="category">
+                        <option value="前端開發">前端開發</option>
+                        <option value="後端開發">後端開發</option>
+                        <option value="資料庫">資料庫</option>
+                        <option value="UI/UX 設計">UI/UX 設計</option>
+                        <option value="行動開發">行動開發</option>
+                        <option value="雲端部署">雲端部署</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">熟練度：<span id="levelValue">80</span>%</label>
+                <input type="range" id="level" min="0" max="100" value="80" style="width:100%;"
+                    oninput="document.getElementById('levelValue').textContent=this.value">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Font Awesome 圖示</label>
+                    <input type="text" class="form-input" id="icon" placeholder="例：fab fa-react">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">顯示順序</label>
+                    <input type="number" class="form-input" id="displayOrder" value="0" min="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">描述</label>
+                <textarea class="form-textarea" id="description" rows="3" placeholder="技能描述..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" onclick="saveSkill()"><i class="fas fa-save"></i> 儲存</button>
+        </div>
+    </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay" style="display:none;"><div class="spinner"></div></div>
+
+<script src="admin-common.js"></script>
+<script>
+const API = 'http://localhost:8080/api';
+let currentFilter = '';
+
+async function loadSkills(category = '') {
+    showLoading();
+    try {
+        const url = category ? `${API}/skills?category=${encodeURIComponent(category)}` : `${API}/skills`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const skills = data.content || data || [];
+
+        document.getElementById('skillsTable').innerHTML = skills.length ? skills.map(s => `
+            <tr>
+                <td><strong>${esc(s.name)}</strong></td>
+                <td><span class="badge badge-info">${esc(s.category)}</span></td>
+                <td>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;">
+                            <div style="width:${s.level||0}%;height:100%;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:3px;"></div>
+                        </div>
+                        <span style="font-size:13px;color:#64748b;min-width:35px;">${s.level||0}%</span>
+                    </div>
+                </td>
+                <td><i class="${esc(s.icon||'fas fa-code')}" style="font-size:18px;color:#6366f1;"></i></td>
+                <td>${s.displayOrder||0}</td>
+                <td>
+                    <div class="actions">
+                        <button class="action-btn edit" onclick="editSkill(${s.id})" title="編輯"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete" onclick="deleteSkill(${s.id})" title="刪除"><i class="fas fa-trash"></i></button>
+                    </div>
+                </td>
+            </tr>
+        `).join('') : '<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:40px;">暫無技能資料</td></tr>';
+    } catch(e) {
+        document.getElementById('skillsTable').innerHTML = '<tr><td colspan="6" style="text-align:center;color:#ef4444;">⚠️ 無法連接後端 API，請確認服務已啟動</td></tr>';
+    } finally { hideLoading(); }
+}
+
+function filterByCategory(cat) { currentFilter = cat; loadSkills(cat); }
+
+function openModal(skill = null) {
+    document.getElementById('modalTitle').textContent = skill ? '編輯技能' : '新增技能';
+    document.getElementById('skillId').value = skill?.id || '';
+    document.getElementById('name').value = skill?.name || '';
+    document.getElementById('category').value = skill?.category || '前端開發';
+    document.getElementById('level').value = skill?.level || 80;
+    document.getElementById('levelValue').textContent = skill?.level || 80;
+    document.getElementById('icon').value = skill?.icon || '';
+    document.getElementById('displayOrder').value = skill?.displayOrder || 0;
+    document.getElementById('description').value = skill?.description || '';
+    document.getElementById('skillModal').classList.add('active');
+}
+
+function closeModal() { document.getElementById('skillModal').classList.remove('active'); }
+
+async function editSkill(id) {
+    try {
+        const res = await fetch(`${API}/skills/${id}`);
+        const skill = await res.json();
+        openModal(skill);
+    } catch(e) { openModal({ id }); }
+}
+
+async function saveSkill() {
+    const id = document.getElementById('skillId').value;
+    const data = {
+        name: document.getElementById('name').value,
+        category: document.getElementById('category').value,
+        level: parseInt(document.getElementById('level').value),
+        icon: document.getElementById('icon').value,
+        displayOrder: parseInt(document.getElementById('displayOrder').value) || 0,
+        description: document.getElementById('description').value
+    };
+    if (!data.name) { alert('請輸入技能名稱'); return; }
+    showLoading();
+    try {
+        const res = await fetch(id ? `${API}/skills/${id}` : `${API}/skills`, {
+            method: id ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error();
+        closeModal(); loadSkills(currentFilter);
+        showToast(id ? '技能已更新' : '技能已新增', 'success');
+    } catch(e) { showToast('儲存失敗，請稍後再試', 'error'); }
+    finally { hideLoading(); }
+}
+
+async function deleteSkill(id) {
+    if (!confirm('確定要刪除此技能嗎？')) return;
+    showLoading();
+    try {
+        await fetch(`${API}/skills/${id}`, { method: 'DELETE' });
+        loadSkills(currentFilter);
+        showToast('技能已刪除', 'success');
+    } catch(e) { showToast('刪除失敗', 'error'); }
+    finally { hideLoading(); }
+}
+
+document.addEventListener('DOMContentLoaded', () => loadSkills());
+</script>
+</body>
+</html>
